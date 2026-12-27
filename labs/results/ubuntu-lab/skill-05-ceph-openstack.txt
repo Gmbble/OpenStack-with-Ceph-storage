@@ -1,0 +1,33 @@
+# skill-05-ceph-openstack
+# host: ubuntu-lab | date: 2026-12-27T17:38:41+00:00 | kernel: 6.8.0-155-generic
+
+$ ceph osd pool ls detail
+pool 1 '.mgr' replicated size 2 min_size 1 crush_rule 0 object_hash rjenkins pg_num 1 pgp_num 1 autoscale_mode on last_change 16 flags hashpspool stripe_width 0 pg_num_max 32 pg_num_min 1 application mgr read_balance_score 2.99
+pool 2 'images' replicated size 3 min_size 2 crush_rule 0 object_hash rjenkins pg_num 32 pgp_num 32 autoscale_mode on last_change 48 lfor 0/0/44 flags hashpspool,selfmanaged_snaps stripe_width 0 application rbd read_balance_score 1.13
+pool 3 'volumes' replicated size 3 min_size 2 crush_rule 0 object_hash rjenkins pg_num 32 pgp_num 32 autoscale_mode on last_change 48 lfor 0/0/44 flags hashpspool,selfmanaged_snaps stripe_width 0 application rbd read_balance_score 1.13
+pool 4 'vms' replicated size 3 min_size 2 crush_rule 0 object_hash rjenkins pg_num 32 pgp_num 32 autoscale_mode on last_change 48 lfor 0/0/46 flags hashpspool,selfmanaged_snaps stripe_width 0 application rbd read_balance_score 1.13
+pool 5 'backups' replicated size 3 min_size 2 crush_rule 0 object_hash rjenkins pg_num 32 pgp_num 32 autoscale_mode on last_change 48 lfor 0/0/46 flags hashpspool,selfmanaged_snaps stripe_width 0 application rbd read_balance_score 1.13
+
+$ ceph auth ls 2>/dev/null | grep -v 'key:' | grep -E -A4 '^client\.(glance|cinder|nova|cinder-backup)'
+client.cinder
+	caps: [mon] profile rbd
+	caps: [osd] profile rbd pool=volumes, profile rbd pool=vms, profile rbd-read-only pool=images
+client.crash.ubuntu-lab
+	caps: [mgr] profile crash
+--
+client.glance
+	caps: [mon] profile rbd
+	caps: [osd] profile rbd pool=images
+client.nova
+	caps: [mon] profile rbd
+	caps: [osd] profile rbd pool=vms, profile rbd pool=images
+mgr.ubuntu-lab.gbvgje
+	caps: [mds] allow *
+
+--- pool: images ---
+
+--- pool: volumes ---
+
+--- pool: vms ---
+
+--- pool: backups ---

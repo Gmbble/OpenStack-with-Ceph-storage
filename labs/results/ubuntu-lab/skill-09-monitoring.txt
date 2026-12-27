@@ -1,0 +1,91 @@
+# skill-09-monitoring
+# host: ubuntu-lab | date: 2026-12-27T17:05:06+00:00 | kernel: 6.8.0-155-generic
+
+$ uptime
+ 17:05:06 up 14 min,  2 users,  load average: 0.10, 0.05, 0.01
+
+$ nproc
+8
+
+$ vmstat 5 12
+procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------
+ r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu
+ 1  0      0 30344056  73468 1986884    0    0   539  2447  629    0  0  0 99  0  0  0
+ 0  1      0 30399896  73468 1986876    0    0     0   117  114   84  0  0 100  0  0  0
+ 0  0      0 30421960  73468 1986880    0    0     0     2   55   44  0  0 100  0  0  0
+ 0  0      0 30439540  73468 1986892    0    0     0     0  324  517  0  0 100  0  0  0
+ 0  0      0 30448760  73468 1986892    0    0     0     3   58   46  0  0 100  0  0  0
+ 0  0      0 30450368  73468 1986892    0    0     0     2   54   44  0  0 100  0  0  0
+ 0  0      0 30451000  73472 1986908    0    0     0    24  308  482  0  0 100  0  0  0
+ 0  0      0 30451000  73472 1986908    0    0     0    22   56   47  0  0 100  0  0  0
+ 0  0      0 30451000  73472 1986908    0    0     0     2   51   42  0  0 100  0  0  0
+ 0  0      0 30451756  73472 1986920    0    0     0     0  316  508  0  0 100  0  0  0
+ 0  0      0 30452008  73472 1986924    0    0     0     3   52   41  0  0 100  0  0  0
+ 0  0      0 30452008  73472 1986928    0    0     0     2   57   46  0  0 100  0  0  0
+
+$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       785Mi        29Gi       1.1Mi       2.0Gi        30Gi
+Swap:             0B          0B          0B
+
+$ df -h
+Filesystem              Size  Used Avail Use% Mounted on
+tmpfs                   3.2G  1.1M  3.2G   1% /run
+/dev/vda1               193G  3.4G  190G   2% /
+tmpfs                    16G     0   16G   0% /dev/shm
+tmpfs                   5.0M     0  5.0M   0% /run/lock
+/dev/vda16              881M   64M  756M   8% /boot
+/dev/vda15              105M  6.2M   99M   6% /boot/efi
+tmpfs                   3.2G   12K  3.2G   1% /run/user/1000
+/dev/mapper/labvg-data   15G   24K   14G   1% /mnt/lvm
+/dev/md0                9.8G   28K  9.3G   1% /mnt/raid
+
+$ systemctl --failed --no-pager
+  UNIT             LOAD   ACTIVE SUB    DESCRIPTION
+● openipmi.service loaded failed failed LSB: OpenIPMI Driver init script
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+1 loaded units listed.
+
+$ journalctl -p err --since '1 hour ago' --no-pager 2>/dev/null | tail -15
+Dec 27 16:28:56 ubuntu-lab login[955]: PAM unable to dlopen(pam_lastlog.so): /usr/lib/security/pam_lastlog.so: cannot open shared object file: No such file or directory
+Dec 27 16:28:56 ubuntu-lab login[955]: PAM adding faulty module: pam_lastlog.so
+Dec 27 16:36:05 ubuntu-lab login[4432]: PAM unable to dlopen(pam_lastlog.so): /usr/lib/security/pam_lastlog.so: cannot open shared object file: No such file or directory
+Dec 27 16:36:05 ubuntu-lab login[4432]: PAM adding faulty module: pam_lastlog.so
+-- Boot 9433bb464da34cb199161748f2855e54 --
+Dec 27 16:50:59 ubuntu-lab systemd[1]: Failed to start openipmi.service - LSB: OpenIPMI Driver init script.
+Dec 27 16:53:57 ubuntu-lab kernel: md/raid1:md0: Disk failure on loop2, disabling device.
+                                   md/raid1:md0: Operation continuing on 1 devices.
+
+$ ss -s
+Total: 193
+TCP:   12 (estab 6, closed 0, orphaned 0, timewait 0)
+
+Transport Total     IP        IPv6
+RAW	  1         0         1        
+UDP	  5         4         1        
+TCP	  12        7         5        
+INET	  18        11        7        
+FRAG	  0         0         0        
+
+$ chronyc sources
+MS Name/IP address         Stratum Poll Reach LastRx Last sample               
+===============================================================================
+^- prod-ntp-5.ntp1.ps5.cano>     2   6   377    50  -4910us[-4910us] +/-   43ms
+^- prod-ntp-3.ntp1.ps5.cano>     2   6   377    54  +2541us[+2187us] +/-   31ms
+^- prod-ntp-4.ntp4.ps5.cano>     2   6   377    51    +22ms[  +22ms] +/-   49ms
+^- alphyn.canonical.com          2   6   377    55  +5313us[+4959us] +/-   93ms
+^- 195.54.177.84                 2   6   377   183  -1382us[-1659us] +/-   27ms
+^- cello.corbina.net             2   6   377    51  +3829us[+3829us] +/-   32ms
+^+ 95.165.169.188                1   6   377    53  -6733us[-7088us] +/-   13ms
+^* 93.183.82.245                 2   6   377    53   -482us[ -838us] +/- 4725us
+
+$ curl -fsS -m 2 localhost:9100/metrics 2>/dev/null | grep -E '^node_(load1|memory_MemAvailable_bytes) '
+node_load1 0.04
+node_memory_MemAvailable_bytes 3.28297472e+10
+
+$ curl -fsS -m 2 localhost:9090/-/ready 2>/dev/null
+Prometheus Server is Ready.

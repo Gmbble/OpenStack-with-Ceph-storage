@@ -1,0 +1,5 @@
+active
+active
+"health":"up"
+"health":"up"
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"instance":"localhost:9100","job":"node"},"value":[1798390999.664,"0.9779619515178999"]}]}}

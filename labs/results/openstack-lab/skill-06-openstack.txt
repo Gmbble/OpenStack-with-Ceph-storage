@@ -1,0 +1,126 @@
+# skill-06-openstack
+# host: openstack-lab | date: 2026-12-27T21:53:33+00:00 | kernel: 6.8.0-155-generic
+
+$ openstack catalog list
++-------------+----------------+----------------------------------------------------------------------------+
+| Name        | Type           | Endpoints                                                                  |
++-------------+----------------+----------------------------------------------------------------------------+
+| keystone    | identity       | RegionOne                                                                  |
+|             |                |   public: http://192.168.122.6/identity                                    |
+|             |                |                                                                            |
+| glance      | image          | RegionOne                                                                  |
+|             |                |   public: http://192.168.122.6/image                                       |
+|             |                |                                                                            |
+| neutron     | network        | RegionOne                                                                  |
+|             |                |   public: http://192.168.122.6/networking                                  |
+|             |                |                                                                            |
+| placement   | placement      | RegionOne                                                                  |
+|             |                |   public: http://192.168.122.6/placement                                   |
+|             |                |                                                                            |
+| cinder      | block-storage  | RegionOne                                                                  |
+|             |                |   public: http://192.168.122.6/volume/v3                                   |
+|             |                |                                                                            |
+| nova        | compute        | RegionOne                                                                  |
+|             |                |   public: http://192.168.122.6/compute/v2.1                                |
+|             |                |                                                                            |
+| nova_legacy | compute_legacy | RegionOne                                                                  |
+|             |                |   public: http://192.168.122.6/compute/v2/396166f06fbf4872ac86d09a2d39c102 |
+|             |                |                                                                            |
++-------------+----------------+----------------------------------------------------------------------------+
+
+$ openstack compute service list
++--------------------------------------+----------------+---------------+----------+---------+-------+----------------------------+
+| ID                                   | Binary         | Host          | Zone     | Status  | State | Updated At                 |
++--------------------------------------+----------------+---------------+----------+---------+-------+----------------------------+
+| 3353a4af-9951-4fb3-924b-5b5defa5ce84 | nova-scheduler | openstack-lab | internal | enabled | up    | 2026-12-27T21:53:05.000000 |
+| 10453f29-b018-4fc5-9e01-0a759700a288 | nova-conductor | openstack-lab | internal | enabled | up    | 2026-12-27T21:53:08.000000 |
+| 5c9636d7-e3f0-41c8-b2ab-cb916f5b0c3c | nova-conductor | openstack-lab | internal | enabled | up    | 2026-12-27T21:53:28.000000 |
+| 6ec6366b-7e1f-4dfa-aa74-ea88b5507d26 | nova-compute   | openstack-lab | nova     | enabled | up    | 2026-12-27T21:53:19.000000 |
++--------------------------------------+----------------+---------------+----------+---------+-------+----------------------------+
+
+$ openstack network agent list
++--------------------------------------+------------------------------+---------------+-------------------+-------+-------+-------------------+
+| ID                                   | Agent Type                   | Host          | Availability Zone | Alive | State | Binary            |
++--------------------------------------+------------------------------+---------------+-------------------+-------+-------+-------------------+
+| 1f2bb655-5d0a-4e5a-948e-1e9d018adef2 | OVN Controller Gateway agent | openstack-lab |                   | :-)   | UP    | ovn-controller    |
+| a9d16474-c130-5aa1-94b4-b17852318ac0 | OVN Neutron agent            | openstack-lab |                   | :-)   | UP    | neutron-ovn-agent |
++--------------------------------------+------------------------------+---------------+-------------------+-------+-------+-------------------+
+
+$ openstack volume service list
++------------------+---------------------------+------+---------+-------+----------------------------+---------+---------------+
+| Binary           | Host                      | Zone | Status  | State | Updated At                 | Cluster | Backend State |
++------------------+---------------------------+------+---------+-------+----------------------------+---------+---------------+
+| cinder-scheduler | openstack-lab             | nova | enabled | up    | 2026-12-27T21:53:13.000000 | None    | None          |
+| cinder-volume    | openstack-lab@lvmdriver-1 | nova | enabled | up    | 2026-12-27T21:53:13.000000 | None    | None          |
++------------------+---------------------------+------+---------+-------+----------------------------+---------+---------------+
+
+$ openstack hypervisor list
++--------------------------------------+---------------------+-----------------+---------------+-------+
+| ID                                   | Hypervisor Hostname | Hypervisor Type | Host IP       | State |
++--------------------------------------+---------------------+-----------------+---------------+-------+
+| 5e72ee71-054f-4d0d-ae80-23a1e0c06097 | openstack-lab       | QEMU            | 192.168.122.6 | up    |
++--------------------------------------+---------------------+-----------------+---------------+-------+
+
+$ openstack image list
++--------------------------------------+--------------------------+--------+
+| ID                                   | Name                     | Status |
++--------------------------------------+--------------------------+--------+
+| 4965d3e7-ae81-451b-846c-acaaabf116fb | cirros-0.6.3-x86_64-disk | active |
++--------------------------------------+--------------------------+--------+
+
+$ openstack network list
++--------------------------------------+---------+----------------------------------------------------------------------------+
+| ID                                   | Name    | Subnets                                                                    |
++--------------------------------------+---------+----------------------------------------------------------------------------+
+| 0ccc485c-123f-400d-8f3a-ffae84c10913 | public  | 480128e5-34e2-41e9-a1ed-6802877cd976, c14c924f-9a8b-4556-9d20-77f6958a0ea6 |
+| 1890b857-d5ec-40d0-8a62-c7ba8e663ae5 | private | 03b2a5ff-f136-4a68-8bee-2da7e55276dc, f8e95ff0-29d8-4c70-8044-ce5841f91f81 |
+| 25fc5528-bd45-449d-a55c-1f403158f9ce | shared  | 6299dc9b-550e-4273-b762-2918b8c79ccb                                       |
++--------------------------------------+---------+----------------------------------------------------------------------------+
+
+$ openstack quota show
++-----------------------+-------+
+| Resource              | Limit |
++-----------------------+-------+
+| cores                 |    20 |
+| instances             |    10 |
+| ram                   | 51200 |
+| fixed_ips             |  None |
+| floating_ips          |    50 |
+| networks              |   100 |
+| security_group_rules  |   100 |
+| security_groups       |    10 |
+| volumes               |    10 |
+| snapshots             |    10 |
+| gigabytes             |  1000 |
+| backups               |    10 |
+| volumes_lvmdriver-1   |    -1 |
+| gigabytes_lvmdriver-1 |    -1 |
+| snapshots_lvmdriver-1 |    -1 |
+| volumes___DEFAULT__   |    -1 |
+| gigabytes___DEFAULT__ |    -1 |
+| snapshots___DEFAULT__ |    -1 |
+| groups                |    10 |
+| check_limit           |  None |
+| health_monitors       |  None |
+| listeners             |  None |
+| load_balancers        |  None |
+| l7_policies           |  None |
+| pools                 |  None |
+| ports                 |   500 |
+| project_id            |  None |
+| tenant_id             |  None |
+| rbac_policies         |    10 |
+| router_routes         |    30 |
+| routers               |    10 |
+| subnets               |   100 |
+| subnet_pools          |    -1 |
+| injected-file-size    | 10240 |
+| injected-path-size    |   255 |
+| injected-files        |     5 |
+| key-pairs             |   100 |
+| properties            |   128 |
+| server-group-members  |    10 |
+| server-groups         |    10 |
+| backup-gigabytes      |  1000 |
+| per-volume-gigabytes  |    -1 |
++-----------------------+-------+

@@ -1,0 +1,95 @@
+# skill-05-ceph
+# host: ubuntu-lab | date: 2026-12-27T17:38:39+00:00 | kernel: 6.8.0-155-generic
+
+$ ceph -s
+  cluster:
+    id:     98905a40-0218-11f2-a442-52540088d1bc
+    health: HEALTH_OK
+ 
+  services:
+    mon: 1 daemons, quorum ubuntu-lab (age 25m)
+    mgr: ubuntu-lab.gbvgje(active, since 24m), standbys: ubuntu-lab.oeylfv
+    osd: 3 osds: 3 up (since 11m), 3 in (since 11m)
+ 
+  data:
+    pools:   5 pools, 129 pgs
+    objects: 8 objects, 449 KiB
+    usage:   81 MiB used, 300 GiB / 300 GiB avail
+    pgs:     24.031% pgs unknown
+             0.775% pgs not active
+             97 active+clean
+             31 unknown
+             1  peering
+ 
+
+$ ceph health detail
+HEALTH_OK
+
+$ ceph mon stat
+e1: 1 mons at {ubuntu-lab=[v2:192.168.122.111:3300/0,v1:192.168.122.111:6789/0]} removed_ranks: {} disallowed_leaders: {}, election epoch 5, leader 0 ubuntu-lab, quorum 0 ubuntu-lab
+
+$ ceph osd tree
+ID  CLASS  WEIGHT   TYPE NAME            STATUS  REWEIGHT  PRI-AFF
+-1         0.29306  root default                                  
+-3         0.29306      host ubuntu-lab                           
+ 0    hdd  0.09769          osd.0            up   1.00000  1.00000
+ 1    hdd  0.09769          osd.1            up   1.00000  1.00000
+ 2    hdd  0.09769          osd.2            up   1.00000  1.00000
+
+$ ceph osd df
+ID  CLASS  WEIGHT   REWEIGHT  SIZE     RAW USE  DATA     OMAP     META    AVAIL    %USE  VAR   PGS  STATUS
+ 0    hdd  0.09769   1.00000  100 GiB   27 MiB  916 KiB    1 KiB  26 MiB  100 GiB  0.03  1.01  129      up
+ 1    hdd  0.09769   1.00000  100 GiB   27 MiB  928 KiB    1 KiB  26 MiB  100 GiB  0.03  1.01  129      up
+ 2    hdd  0.09769   1.00000  100 GiB   27 MiB  476 KiB    1 KiB  26 MiB  100 GiB  0.03  0.99  128      up
+                       TOTAL  300 GiB   81 MiB  2.3 MiB  4.7 KiB  79 MiB  300 GiB  0.03                   
+MIN/MAX VAR: 0.99/1.01  STDDEV: 0
+
+$ ceph df
+--- RAW STORAGE ---
+CLASS     SIZE    AVAIL    USED  RAW USED  %RAW USED
+hdd    300 GiB  300 GiB  81 MiB    81 MiB       0.03
+TOTAL  300 GiB  300 GiB  81 MiB    81 MiB       0.03
+ 
+--- POOLS ---
+POOL     ID  PGS   STORED  OBJECTS     USED  %USED  MAX AVAIL
+.mgr      1    1  449 KiB        2  904 KiB      0    142 GiB
+images    2   32     19 B        1   12 KiB      0     95 GiB
+volumes   3   32     19 B        1   12 KiB      0     95 GiB
+vms       4   32     19 B        2   12 KiB      0     95 GiB
+backups   5   32     19 B        2   12 KiB      0     95 GiB
+
+$ ceph osd pool ls detail
+pool 1 '.mgr' replicated size 2 min_size 1 crush_rule 0 object_hash rjenkins pg_num 1 pgp_num 1 autoscale_mode on last_change 16 flags hashpspool stripe_width 0 pg_num_max 32 pg_num_min 1 application mgr read_balance_score 2.99
+pool 2 'images' replicated size 3 min_size 2 crush_rule 0 object_hash rjenkins pg_num 32 pgp_num 1 pgp_num_target 32 autoscale_mode on last_change 44 lfor 0/0/44 flags hashpspool,selfmanaged_snaps stripe_width 0 application rbd read_balance_score 3.00
+pool 3 'volumes' replicated size 3 min_size 2 crush_rule 0 object_hash rjenkins pg_num 32 pgp_num 1 pgp_num_target 32 autoscale_mode on last_change 44 lfor 0/0/44 flags hashpspool,selfmanaged_snaps stripe_width 0 application rbd read_balance_score 3.00
+pool 4 'vms' replicated size 3 min_size 2 crush_rule 0 object_hash rjenkins pg_num 32 pgp_num 1 pgp_num_target 32 autoscale_mode on last_change 46 lfor 0/0/46 flags hashpspool,selfmanaged_snaps stripe_width 0 application rbd read_balance_score 3.00
+pool 5 'backups' replicated size 3 min_size 2 crush_rule 0 object_hash rjenkins pg_num 32 pgp_num 1 pgp_num_target 32 autoscale_mode on last_change 46 lfor 0/0/46 flags hashpspool,selfmanaged_snaps stripe_width 0 application rbd read_balance_score 3.00
+
+$ ceph pg stat
+129 pgs: 1 peering, 31 unknown, 97 active+clean; 449 KiB data, 81 MiB used, 300 GiB / 300 GiB avail
+
+$ ceph osd dump | grep -E '^(full|backfillfull|nearfull)_ratio'
+full_ratio 0.95
+backfillfull_ratio 0.9
+nearfull_ratio 0.85
+
+$ ceph config get mon mon_osd_down_out_interval
+600
+
+$ ceph config get mon mon_clock_drift_allowed
+0.050000
+
+$ ceph orch ps
+NAME                      HOST        PORTS             STATUS         REFRESHED  AGE  MEM USE  MEM LIM  VERSION  IMAGE ID      CONTAINER ID  
+alertmanager.ubuntu-lab   ubuntu-lab  *:9093,9094       running (24m)    50s ago  25m    14.0M        -  0.25.0   c8568f914cd2  55e890741acd  
+ceph-exporter.ubuntu-lab  ubuntu-lab  *:9926            running (25m)    50s ago  25m    9072k        -  19.2.8   20565d8e43e5  6d53eab0470f  
+crash.ubuntu-lab          ubuntu-lab                    running (25m)    50s ago  25m    6953k        -  19.2.8   20565d8e43e5  5ea0b52ad483  
+grafana.ubuntu-lab        ubuntu-lab  *:3000            running (24m)    50s ago  24m    79.5M        -  12.3.1   5cdab57891ea  8feea1bb8c8f  
+mgr.ubuntu-lab.gbvgje     ubuntu-lab  *:9283,8765,8443  running (25m)    50s ago  25m     534M        -  19.2.8   20565d8e43e5  4cd4a38dc709  
+mgr.ubuntu-lab.oeylfv     ubuntu-lab  *:8443,8765       running (24m)    50s ago  24m     472M        -  19.2.8   20565d8e43e5  512f022cc9fd  
+mon.ubuntu-lab            ubuntu-lab                    running (25m)    50s ago  25m    46.0M    2048M  19.2.8   20565d8e43e5  3f83e7877e7d  
+node-exporter.ubuntu-lab  ubuntu-lab  *:9100            running (56s)    50s ago  56s    5796k        -  1.7.0    72c9c2088986  afac3bc8d877  
+osd.0                     ubuntu-lab                    running (11m)    50s ago  11m    57.1M    4096M  19.2.8   20565d8e43e5  39578bb628aa  
+osd.1                     ubuntu-lab                    running (11m)    50s ago  11m    58.5M    4096M  19.2.8   20565d8e43e5  2fd4b0515450  
+osd.2                     ubuntu-lab                    running (11m)    50s ago  11m    56.6M    4096M  19.2.8   20565d8e43e5  f1386c7dac8f  
+prometheus.ubuntu-lab     ubuntu-lab  *:9095            running (52s)    50s ago  24m    29.7M        -  2.51.0   1d3b7f56885b  ea98db6a516f  

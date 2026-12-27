@@ -1,0 +1,40 @@
+
+PLAY [Lab baseline in a temporary directory] ***********************************
+
+TASK [Create the lab directory] ************************************************
+--- before
++++ after
+@@ -1,4 +1,4 @@
+ {
+     "path": "/tmp/lab-ansible",
+-    "state": "absent"
++    "state": "directory"
+ }
+
+changed: [localhost]
+
+TASK [Write a service config] **************************************************
+--- before
++++ after: /tmp/lab-ansible/service.conf
+@@ -0,0 +1,2 @@
++listen_port=8080
++log_level=info
+
+changed: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=2    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+
+PLAY [Lab baseline in a temporary directory] ***********************************
+
+TASK [Create the lab directory] ************************************************
+changed: [localhost]
+
+TASK [Write a service config] **************************************************
+changed: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=2    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+localhost                  : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   

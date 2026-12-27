@@ -1,0 +1,26 @@
+INPUT (assumptions)
+  VMs: 1000, 8 vCPU and 32 GB each
+  Client data today: 500 TB, growth 25% a year, sized for year 3
+  Overcommit: CPU 4:1, RAM 1:1
+  Ceph: 3 copies, plan to fill at most 85% of raw space
+
+COMPUTE
+  vCPU needed: 15,625, RAM needed: 62,500 GB
+  Nodes needed by CPU: 23, by RAM: 43 (limit: RAM)
+  Compute nodes with 2 spare: 45
+
+STORAGE (Ceph)
+  Data copies on disk: 2,930 TB
+  Raw space needed at 85% fill: 3446.7 TB
+  Storage nodes: 19 with 12 OSDs of 15.36 TB each (228 OSDs)
+  Raw installed: 3502.1 TB, usable at planned fill: 992.3 TB
+  After losing one storage node, fill would be 88% (TIGHT: above the 85% nearfull warning)
+
+BACKUP AND TIME
+  Backup target (separate storage): 1,953 TB
+  Rebuild after losing a storage node: about 163 TB, 9.0 h at 5 GB/s
+  Full restore of all data: 54 h at 5 GB/s
+
+OTHER NODES
+  Controllers: 3 (database and message queue need a majority)
+  Plus: switches, BMC network, backup target, monitoring node. Not sized here.
