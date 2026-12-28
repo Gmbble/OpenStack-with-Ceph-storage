@@ -3,7 +3,7 @@
 
 ### Case 1: 1000 VMs, 500 TB today, 3 years of 25% growth (documented design)
 
-$ python3 /home/gumbubblebubble/cloud-ceph-infrastructure-notes/labs/../design/capacity.py
+$ python3 /home/gmbble/cloud-ceph-infrastructure-notes/labs/../design/capacity.py
 INPUT (assumptions)
   VMs: 1000, 8 vCPU and 32 GB each
   Client data today: 500 TB, growth 25% a year, sized for year 3
@@ -33,7 +33,7 @@ OTHER NODES
 
 ### Case 2: small cloud, 50 VMs, 20 TB, 1 year
 
-$ python3 /home/gumbubblebubble/cloud-ceph-infrastructure-notes/labs/../design/capacity.py --vms 50 --vcpu-per-vm 4 --ram-gb-per-vm 16 --usable-tb 20 --threads-per-node 64 --reserved-threads 8 --ram-gb-per-node 512 --reserved-ram-gb 32 --osd-tb 7.68 --osds-per-node 8 --years 1
+$ python3 /home/gmbble/cloud-ceph-infrastructure-notes/labs/../design/capacity.py --vms 50 --vcpu-per-vm 4 --ram-gb-per-vm 16 --usable-tb 20 --threads-per-node 64 --reserved-threads 8 --ram-gb-per-node 512 --reserved-ram-gb 32 --osd-tb 7.68 --osds-per-node 8 --years 1
 INPUT (assumptions)
   VMs: 50, 4 vCPU and 16 GB each
   Client data today: 20 TB, growth 25% a year, sized for year 1
@@ -63,7 +63,7 @@ OTHER NODES
 
 ### Case 3: case 1 planned at 85% fill (no rebuild margin)
 
-$ python3 /home/gumbubblebubble/cloud-ceph-infrastructure-notes/labs/../design/capacity.py --target-fill 0.85
+$ python3 /home/gmbble/cloud-ceph-infrastructure-notes/labs/../design/capacity.py --target-fill 0.85
 INPUT (assumptions)
   VMs: 1000, 8 vCPU and 32 GB each
   Client data today: 500 TB, growth 25% a year, sized for year 3

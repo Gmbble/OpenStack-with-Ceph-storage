@@ -5,7 +5,6 @@ How a private cloud works from the hardware up: what each part does, how to chec
 ## Background
 
 - Customer account manager in IT and network equipment supply projects, with a degree in applied informatics (2026).
-- Hands-on practice: Linux diagnostics, RAID and LVM, TCP/IP and VLAN, Grafana and Prometheus, Docker, BMC tools (iDRAC, iLO), virtual machines, Ansible basic, Kubernetes.
 - Direction: technical presale and project roles on cloud and server infrastructure.
 
 ## Skills
