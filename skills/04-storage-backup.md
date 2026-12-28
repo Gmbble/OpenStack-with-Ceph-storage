@@ -26,8 +26,6 @@
 
 ## Commands and how to read the output
 
-Script: [labs/skill-04-storage.sh](../labs/skill-04-storage.sh). Set `RUN_FIO=1` to include the fio test.
-
 | Command | What it shows | What to look for |
 | --- | --- | --- |
 | `lsblk -f` | Disks, partitions, file systems, mount points | Unmounted disk, wrong type |

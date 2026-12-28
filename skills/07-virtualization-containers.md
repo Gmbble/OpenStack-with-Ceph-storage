@@ -14,8 +14,6 @@
 
 ## Commands and how to read the output
 
-Script: [labs/skill-07-virtualization.sh](../labs/skill-07-virtualization.sh)
-
 | Command | What it shows | What to look for |
 | --- | --- | --- |
 | `lscpu \| grep -Ei 'virtualization\|hypervisor'` | CPU extensions | `VT-x` or `AMD-V`; or `Hypervisor vendor` if you are a guest |

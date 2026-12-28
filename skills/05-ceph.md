@@ -23,8 +23,6 @@
 
 ## Commands and how to read the output
 
-Scripts: [labs/skill-05-ceph.sh](../labs/skill-05-ceph.sh) and [labs/skill-05-ceph-openstack.sh](../labs/skill-05-ceph-openstack.sh). Run it on a Ceph admin node; `labs/setup-ceph-lab.sh` builds a lab cluster.
-
 | Command | What it shows | What to look for |
 | --- | --- | --- |
 | `ceph -s` | Health, monitors, OSD counts, PG states, client I/O | `HEALTH_OK`, `mon: ... quorum`, `osd: N up, N in`, all PGs `active+clean` |

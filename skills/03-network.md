@@ -24,7 +24,6 @@
 
 ## Commands and how to read the output
 
-Script: [labs/skill-03-network.sh](../labs/skill-03-network.sh). Set `TARGET=host` to test a chosen host.
 
 | Command | What it shows | What to look for |
 | --- | --- | --- |

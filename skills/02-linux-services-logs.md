@@ -13,8 +13,6 @@
 
 ## Commands and how to read the output
 
-Script: [labs/skill-02-linux.sh](../labs/skill-02-linux.sh)
-
 | Command | What it shows | What to look for |
 | --- | --- | --- |
 | `systemctl --failed` | Units that failed | Any entry; then `systemctl status NAME` |

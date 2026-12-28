@@ -38,7 +38,6 @@ These are written from the metric names of `node_exporter` and the Ceph MGR modu
 
 ## Commands and how to read the output
 
-Script: [labs/skill-09-monitoring.sh](../labs/skill-09-monitoring.sh)
 
 | Command | What it shows | What to look for |
 | --- | --- | --- |

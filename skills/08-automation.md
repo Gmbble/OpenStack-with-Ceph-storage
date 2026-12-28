@@ -23,8 +23,6 @@
 
 ## Commands and how to read the output
 
-Script: [labs/skill-08-automation.sh](../labs/skill-08-automation.sh)
-
 | Command | What it shows | What to look for |
 | --- | --- | --- |
 | `ansible --version`, `git --version`, `python3 --version` | Tool versions | Present at all |

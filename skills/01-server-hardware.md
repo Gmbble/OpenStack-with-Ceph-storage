@@ -20,7 +20,6 @@
 
 ## Commands and how to read the output
 
-Script: [labs/skill-01-hardware.sh](../labs/skill-01-hardware.sh)
 
 | Command | What it shows | What to look for |
 | --- | --- | --- |

@@ -2,11 +2,6 @@
 
 How a private cloud works from the hardware up: what each part does, how to check it, how it fails and how to explain it to a client. The reference stack is OpenStack with Ceph storage.
 
-## Background
-
-- Customer account manager in IT and network equipment supply projects, with a degree in applied informatics (2026).
-- Direction: technical presale and project roles on cloud and server infrastructure.
-
 ## Skills
 
 | # | Topic |
@@ -30,7 +25,7 @@ How a private cloud works from the hardware up: what each part does, how to chec
 
 ## Labs
 
-[Scripts that install the tools, build lab clusters and collect reports](labs/README.md). Reports from lab machines go to `labs/results/`.
+Reports from lab machines go to `labs/results/`.
 
 ## Notes
 

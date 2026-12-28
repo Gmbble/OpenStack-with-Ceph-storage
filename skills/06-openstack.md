@@ -41,8 +41,6 @@ Each request has a **request ID**. Search that ID in the logs of every service t
 
 ## Commands and how to read the output
 
-Script: [labs/skill-06-openstack.sh](../labs/skill-06-openstack.sh). Load the credentials file first; `labs/setup-openstack-lab.sh` builds a lab cloud.
-
 | Command | What it shows | What to look for |
 | --- | --- | --- |
 | `openstack catalog list` | Services and endpoint URLs | Missing service, wrong address |
