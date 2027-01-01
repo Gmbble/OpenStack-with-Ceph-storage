@@ -52,9 +52,6 @@ Notes are in [skills/](skills/). Proof links are added when the lab is run.
 
 Real command output goes to `labs/results/`.
 
-## Daily log
-
-See [STUDY-LOG.md](STUDY-LOG.md).
 
 ## Run the calculator
 
