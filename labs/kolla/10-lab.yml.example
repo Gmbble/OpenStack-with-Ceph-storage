@@ -6,3 +6,11 @@ kolla_base_distro: "ubuntu"                 # Linux inside the containers
 network_interface: "ens3"                   # management network
 neutron_external_interface: "ens4"          # external network; must have NO IP address
 kolla_internal_vip_address: "192.168.122.250"   # unused address on the management network
+
+localhost | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/home/gmbble/kolla-venv/bin/python3.12"
+    },
+    "changed": false,
+    "ping": "pong"
+}
