@@ -26,8 +26,8 @@ Notes are in [skills/](skills/). Proof links are added when the lab is run.
 | 1 | Server hardware and BMC | [01](skills/01-server-hardware.md) | not yet |
 | 2 | Linux, services, logs | [02](skills/02-linux-services-logs.md) | not yet |
 | 3 | Network | [03](skills/03-network.md) | [labs/01 Neutron and floating IP](labs/01-neutron-floating-ip.md) (written, run pending) |
-| 4 | Storage and backup | [04](skills/04-storage-backup.md) | not yet |
-| 5 | Ceph | [05](skills/05-ceph.md) | not yet |
+| 4 | Storage and backup | [04](skills/04-storage-backup.md) | [labs/05 OpenStack to Ceph](labs/05-openstack-ceph-connection.md) (written, run pending) |
+| 5 | Ceph | [05](skills/05-ceph.md) | [labs/04 Ceph cluster](labs/04-ceph-cluster.md) (written, run pending) |
 | 6 | OpenStack | [06](skills/06-openstack.md) | [labs/02 Horizon](labs/02-horizon-walkthrough.md), [labs/03 Kolla-Ansible](labs/03-kolla-ansible-reading.md) (written, run pending) |
 | 7 | Virtualization and containers | [07](skills/07-virtualization-containers.md) | not yet |
 | 8 | Automation | [08](skills/08-automation.md) | not yet |
@@ -48,10 +48,15 @@ Notes are in [skills/](skills/). Proof links are added when the lab is run.
 | --- | --- |
 | [01](labs/01-neutron-floating-ip.md) | Neutron networks, router, security group, floating IP, OVN view |
 | [02](labs/02-horizon-walkthrough.md) | Horizon screens and the service behind each |
-| [03](labs/03-kolla-ansible-reading.md) | Kolla-Ansible quick start, read in detail |
+| [03](labs/03-kolla-ansible-reading.md) | Kolla-Ansible: read the quick start, prepare config (deploy later) |
+| [04](labs/04-ceph-cluster.md) | Ceph cluster health, pools and per-service users for OpenStack |
+| [05](labs/05-openstack-ceph-connection.md) | Glance, Cinder and Nova on Ceph; proof with `rbd` |
 
 Real command output goes to `labs/results/`.
 
+## Daily log
+
+See [STUDY-LOG.md](STUDY-LOG.md).
 
 ## Run the calculator
 

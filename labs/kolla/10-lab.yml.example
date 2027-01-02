@@ -1,0 +1,8 @@
+# Example of /etc/kolla/globals.d/10-lab.yml for a one-node Kolla-Ansible test.
+# Values are examples. Use the interface names of your own VM (ip -br address).
+# No secrets belong in this file (passwords live in /etc/kolla/passwords.yml, never commit that one).
+
+kolla_base_distro: "ubuntu"                 # Linux inside the containers
+network_interface: "ens3"                   # management network
+neutron_external_interface: "ens4"          # external network; must have NO IP address
+kolla_internal_vip_address: "192.168.122.250"   # unused address on the management network
